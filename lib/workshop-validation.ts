@@ -206,7 +206,7 @@ export function workshopFieldErrors(input: {
 }): WorkshopField[] {
   const errors: WorkshopField[] = [];
   if (!validateWaitlistName(input.name)) errors.push("name");
-  if (!validateWaitlistPhone(input.phone)) errors.push("phone");
+  if (validateWaitlistPhone(input.phone) === null) errors.push("phone");
   if (!validateWaitlistEmail(input.email)) errors.push("email");
   if (!ages.has(input.age)) errors.push("age");
   if (!CITY_PATTERN.test(input.city)) errors.push("city");
@@ -299,7 +299,7 @@ export function validateWorkshopPayload(body: unknown, requestUrl: URL): Worksho
   if (!name) return { ok: false, field: "name" };
 
   const phone = validateWaitlistPhone(phoneRaw);
-  if (!phone) return { ok: false, field: "phone" };
+  if (phone === null) return { ok: false, field: "phone" };
 
   if (!ages.has(ageRaw)) return { ok: false, field: "age" };
   if (!CITY_PATTERN.test(cityRaw)) return { ok: false, field: "city" };

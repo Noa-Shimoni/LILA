@@ -1,5 +1,5 @@
 import { waitlistNotifyEmail } from "@/content/site";
-import { isFormSubmitAccepted } from "@/lib/formsubmit";
+import { sendLeadEmail } from "@/lib/lead-mail";
 import {
   isAllowedWaitlistOrigin,
   parseWaitlistJsonSize,
@@ -49,38 +49,21 @@ export async function POST(request: Request) {
 
   const { email, name, phone, pageUrl } = parsed.values;
 
-  try {
-    const response = await fetch(
-      `https://formsubmit.co/ajax/${encodeURIComponent(inbox)}`,
-      {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          Origin: requestUrl.origin,
-          Referer: pageUrl,
-          "User-Agent": "Mozilla/5.0 (compatible; LILA-waitlist)",
-        },
-        body: JSON.stringify({
-          _subject: "LILA — הרשמה לערכה",
-          _template: "table",
-          _captcha: "false",
-          _url: pageUrl,
-          _replyto: email,
-          email,
-          name: name || "לא צוין",
-          phone: phone || "לא צוין",
-        }),
-      },
-    );
-
-    const result = await response.json().catch(() => null);
-    if (isFormSubmitAccepted(result)) {
-      return NextResponse.json({ ok: true });
-    }
-
-    return NextResponse.json({ ok: false, field: "form" }, { status: 502 });
-  } catch {
+  const sent = await sendLeadEmail({
+    scope: "waitlist",
+    to: inbox,
+    subject: "LILA — הרשמה לערכה",
+    replyTo: email,
+    text: [
+      `אימייל: ${email}`,
+      `שם: ${name || "לא צוין"}`,
+      `טלפון: ${phone || "לא צוין"}`,
+      `עמוד: ${pageUrl}`,
+    ].join("\n"),
+  });
+  if (!sent.ok) {
     return NextResponse.json({ ok: false, field: "form" }, { status: 502 });
   }
+
+  return NextResponse.json({ ok: true });
 }

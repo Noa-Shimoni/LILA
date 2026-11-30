@@ -1,29 +1,11 @@
-import { createHash } from "crypto";
-
 type LeadEvent = {
   eventId: string;
-  email: string;
-  phone: string;
   pageUrl: string;
   source: string;
   interest: string;
   clientIp: string;
   userAgent: string;
 };
-
-function sha256(value: string) {
-  return createHash("sha256").update(value).digest("hex");
-}
-
-function hashEmail(email: string) {
-  return sha256(email.trim().toLowerCase());
-}
-
-function hashPhone(phone: string) {
-  const digits = phone.replace(/\D/g, "");
-  const normalized = digits.startsWith("0") ? `972${digits.slice(1)}` : digits;
-  return sha256(normalized);
-}
 
 function pixelId() {
   return process.env.META_PIXEL_ID?.trim() || process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || "";
@@ -49,8 +31,6 @@ export async function sendMetaLead(event: LeadEvent) {
         action_source: "website",
         event_source_url: event.pageUrl,
         user_data: {
-          em: [hashEmail(event.email)],
-          ph: [hashPhone(event.phone)],
           client_ip_address: event.clientIp || undefined,
           client_user_agent: event.userAgent || undefined,
         },

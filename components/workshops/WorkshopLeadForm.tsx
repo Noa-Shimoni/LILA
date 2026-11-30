@@ -16,7 +16,7 @@ type Status = "idle" | "submitting" | "sent" | "error";
 
 const messages: Record<WorkshopField, string> = {
   name: "נשמח לשם של ההורה. אותיות, רווחים ומקף.",
-  phone: "מספר הנייד לא נראה תקין. לדוגמה: 0501234567.",
+  phone: "אפשר להשאיר את הנייד ריק, או למלא מספר ישראלי כמו 0501234567.",
   email: "כתובת המייל לא תקינה.",
   age: "בחרי את גיל הבת.",
   city: "כתבי את העיר באותיות.",
@@ -189,8 +189,8 @@ export function WorkshopLeadForm({ source = "workshops" }: { source?: string }) 
         id="lead-phone"
         name="phone"
         label="נייד"
+        optional
         type="tel"
-        required
         autoComplete="tel"
         inputMode="tel"
         maxLength={20}
@@ -349,6 +349,7 @@ function Field({
   error,
   type = "text",
   required = false,
+  optional = false,
   autoComplete,
   inputMode,
   maxLength,
@@ -359,6 +360,7 @@ function Field({
   error: string;
   type?: string;
   required?: boolean;
+  optional?: boolean;
   autoComplete?: string;
   inputMode?: "tel" | "email" | "text";
   maxLength?: number;
@@ -368,6 +370,7 @@ function Field({
       <label className="lila-label" htmlFor={id}>
         {label}
         {required ? <RequiredMark /> : null}
+        {optional ? <span className="font-normal text-muted"> (לא חובה)</span> : null}
       </label>
       <input
         id={id}

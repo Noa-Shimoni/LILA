@@ -9,7 +9,7 @@ export const brand = {
 /**
  * Public contact address, rendered on the server and in the browser.
  * Keep this a literal so both sides always match.
- * WAITLIST_NOTIFY_EMAIL overrides only the private FormSubmit inbox in the API routes.
+ * WAITLIST_NOTIFY_EMAIL overrides only the kit-waitlist inbox in the API route.
  */
 export const waitlistNotifyEmail = "lila@lilakit.com";
 
