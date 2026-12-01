@@ -5,7 +5,8 @@ import { readUtm } from "@/lib/utm";
 export type AnalyticsEvent = "page_view" | "cta_click" | "form_start" | "form_error" | "lead";
 
 const CONSENT_KEY = "lila-consent";
-const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "";
+const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || "1572507478238330";
+const sentLeadEventIds = new Set<string>();
 const SENSITIVE_KEYS = new Set([
   "email",
   "name",
@@ -150,15 +151,27 @@ export function track(event: AnalyticsEvent, params: Record<string, string> = {}
   }
 
   if (event === "page_view") {
+    if (window.__lilaPixelPageViewFor === payload.page_path) {
+      return;
+    }
     window.fbq("track", "PageView");
     window.__lilaPixelPageViewFor = payload.page_path;
     return;
   }
   if (event === "lead") {
+    if (safe.form !== "workshops") {
+      return;
+    }
+    if (safe.eventId) {
+      if (sentLeadEventIds.has(safe.eventId)) {
+        return;
+      }
+      sentLeadEventIds.add(safe.eventId);
+    }
     window.fbq(
       "track",
       "Lead",
-      { content_name: safe.source ?? safe.form ?? "workshops" },
+      { content_name: "workshops" },
       safe.eventId ? { eventID: safe.eventId } : undefined,
     );
     return;
