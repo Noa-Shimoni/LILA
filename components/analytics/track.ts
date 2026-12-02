@@ -5,7 +5,7 @@ import { readUtm } from "@/lib/utm";
 export type AnalyticsEvent = "page_view" | "cta_click" | "form_start" | "form_error" | "lead";
 
 const CONSENT_KEY = "lila-consent";
-const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || "1572507478238330";
+const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "";
 const sentLeadEventIds = new Set<string>();
 const SENSITIVE_KEYS = new Set([
   "email",
