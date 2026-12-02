@@ -14,31 +14,36 @@ import {
   track,
 } from "@/components/analytics/track";
 
+type PixelStub = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[][];
+  loaded: boolean;
+  version: string;
+  push: PixelStub;
+};
+
 function installPixel(id: string) {
   if (typeof window.fbq === "function") {
     return;
   }
 
-  const queue: unknown[][] = [];
-  const fbq = (...args: unknown[]) => {
-    const queued = window.fbq as ((...inner: unknown[]) => void) & {
-      callMethod?: (...inner: unknown[]) => void;
-    };
-    if (queued?.callMethod) {
-      queued.callMethod(...args);
-    } else {
-      queue.push(args);
+  const fbq = function (...args: unknown[]) {
+    if (typeof fbq.callMethod === "function") {
+      fbq.callMethod.apply(fbq, args);
+      return;
     }
-  };
+    fbq.queue.push(args);
+  } as PixelStub;
 
-  const stub = Object.assign(fbq, {
-    queue,
-    loaded: true,
-    version: "2.0",
-    push: fbq,
-    callMethod: undefined as ((...inner: unknown[]) => void) | undefined,
-  });
-  window.fbq = stub;
+  fbq.queue = [];
+  fbq.loaded = true;
+  fbq.version = "2.0";
+  fbq.push = fbq;
+  window.fbq = fbq;
+  const browser = window as Window & { _fbq?: PixelStub };
+  if (typeof browser._fbq !== "function") {
+    browser._fbq = fbq;
+  }
 
   const script = document.createElement("script");
   script.async = true;
