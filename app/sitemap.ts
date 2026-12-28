@@ -7,6 +7,7 @@ const staticPaths: { path: string; changeFrequency: MetadataRoute.Sitemap[number
   [
     { path: "/", changeFrequency: "weekly", priority: 1 },
     { path: "/workshops", changeFrequency: "weekly", priority: 0.95 },
+    { path: "/workshops/terms", changeFrequency: "monthly", priority: 0.4 },
     { path: "/kit", changeFrequency: "weekly", priority: 0.9 },
     { path: "/journey", changeFrequency: "weekly", priority: 0.9 },
     { path: "/guide", changeFrequency: "monthly", priority: 0.9 },

@@ -3,7 +3,7 @@ import { Character } from "@/components/illustrations/Characters";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Section";
 import { Waitlist } from "@/components/home/Waitlist";
-import { WorkshopLeadForm } from "@/components/workshops/WorkshopLeadForm";
+import { WorkshopRegisterForm } from "@/components/workshops/WorkshopRegisterForm";
 import { getCampaign, liveCampaigns } from "@/content/campaigns";
 import { pageMeta } from "@/lib/seo";
 
@@ -71,7 +71,7 @@ export default async function CampaignPage({ params }: Props) {
       <section id="register" className="scroll-mt-24 py-8 pb-16">
         <Container className="max-w-xl">
           {campaign.form === "workshop" ? (
-            <WorkshopLeadForm source={`lp-${campaign.slug}`} />
+            <WorkshopRegisterForm source={`lp-${campaign.slug}`} />
           ) : (
             <Waitlist />
           )}

@@ -37,12 +37,13 @@ export const footerLinks = {
     { href: "/contact", label: "יצירת קשר" },
     { href: "/shipping", label: "משלוחים והחזרות" },
     { href: "/privacy", label: "פרטיות" },
+    { href: "/workshops/terms", label: "תנאי הרשמה לסדנה" },
   ],
 } as const;
 
 export const cta = {
   primary: "לגלות את הערכה",
-  workshops: "להכיר את הסדנאות",
+  workshops: "להרשמה לסדנה",
   kit: "לגלות מה יש בערכה",
   guide: "ללמוד על המחזור הראשון",
   mothers: "מדריך קצר לאמהות",

@@ -20,11 +20,11 @@ export function FinalCta() {
               אפשר להתחיל מהערכה, מהידע, או מהסדנה.
             </h2>
             <p className="mt-4 max-w-xl text-lg text-cream/90">
-              LILA כאן כדי שגדלות עם יותר ביטחון ופחות מבוכה. המועדים והרכישה ייפתחו כשיהיו מוכנים.
+              LILA כאן כדי שגדלות עם יותר ביטחון ופחות מבוכה. ההרשמה לסדנת האם והבת פתוחה. הרכישה תיפתח כשתהיה מוכנה.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="/workshops" variant="secondary" trackId="final-workshops" className="w-full sm:w-auto">
-                להכיר את הסדנאות
+                להרשמה לסדנה
               </Button>
               <Button href="/kit" variant="secondary" trackId="final-kit" className="w-full sm:w-auto">
                 לגלות את הערכה

@@ -12,7 +12,7 @@ export function Header() {
   const pathname = usePathname();
   const onWorkshops = pathname.startsWith("/workshops");
   const ctaHref = onWorkshops ? "#register" : "/workshops";
-  const ctaLabel = onWorkshops ? "להשאיר פרטים" : "לסדנאות";
+  const ctaLabel = onWorkshops ? "להרשמה" : "לסדנאות";
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink/5 bg-cream/80 backdrop-blur-md">

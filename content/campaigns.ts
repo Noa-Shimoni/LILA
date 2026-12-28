@@ -1,4 +1,5 @@
 import { kitItems, kitPromise } from "@/content/kit";
+import { locationLabel, priceLabel, sessionsSentence, workshopLaunch } from "@/content/workshop-launch";
 import { learningCards, workshopHero } from "@/content/workshops";
 
 export type CampaignForm = "workshop" | "waitlist";
@@ -29,13 +30,13 @@ export const campaigns: Campaign[] = [
     status: "live",
     eyebrow: "סדנאות LILA",
     headline: workshopHero.title,
-    lead: "מפגש לאם ולבת: להכיר את הגוף, להבין את המחזור, ולהיות מוכנות יותר לווסת הראשונה. בלי תאריך עדיין. משאירות פרטים ומעדכנות כשנפתחת הרשמה.",
+    lead: `סדנת אם ובת: ${workshopLaunch.durationLabel} להכיר את הגוף, להבין את המחזור, ולהתכונן יחד לווסת הראשונה. ${sessionsSentence()}. ${locationLabel()}. ${priceLabel()}.`,
     cta: workshopHero.cta,
     benefits: learningCards.map((card) => ({ title: card.title, text: card.text })),
     form: "workshop",
-    seoTitle: "סדנאות LILA | גדלות יחד",
+    seoTitle: "סדנת אם ובת | LILA",
     seoDescription:
-      "עמוד לקמפיין הסדנאות של LILA. אמא ובת לומדות יחד על הגוף ועל הווסת הראשונה, ומשאירות פרטים לעדכון.",
+      "עמוד לקמפיין סדנת האם והבת של LILA. לומדות יחד על הגוף ועל הווסת הראשונה, ונרשמות לאחד המועדים.",
   },
   {
     slug: "starter-kit",

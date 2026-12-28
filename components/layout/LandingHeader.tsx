@@ -9,7 +9,7 @@ export function LandingHeader() {
           <BrandLogo decorative priority />
         </Link>
         <a href="#register" className="inline-flex min-h-12 items-center rounded-full bg-rose-deep px-5 text-white">
-          להשאיר פרטים
+          להרשמה
         </a>
       </div>
     </header>

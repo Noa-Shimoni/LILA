@@ -2,7 +2,7 @@ import { Character } from "@/components/illustrations/Characters";
 import { Daisy, Flower } from "@/components/illustrations/Motifs";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Section";
-import { learningCards } from "@/content/workshops";
+import { sessionLabel, workshopLaunch } from "@/content/workshop-launch";
 
 export function WorkshopsIntro() {
   return (
@@ -17,20 +17,14 @@ export function WorkshopsIntro() {
               <h2 className="mt-3 text-balance font-serif text-3xl font-medium leading-snug sm:text-4xl">
                 ידע שמעניק ביטחון. חוויה שגדלות איתה.
               </h2>
-              <p className="mt-4 max-w-2xl text-lg text-muted">
-                מפגש לאם ולבת: להכיר את הגוף, לשאול בלי מבוכה, ולהתכונן לווסת הראשונה יחד. המועדים
-                יפורסמו כשיהיו.
-              </p>
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {learningCards.map((card) => (
-                  <li key={card.title} className="rounded-full bg-white/75 px-4 py-2 text-sm ring-1 ring-ink/10">
-                    {card.title}
-                  </li>
+              <ul className="mt-4 space-y-1 text-lg text-muted">
+                {workshopLaunch.sessions.map((session) => (
+                  <li key={session.id}>{sessionLabel(session)}</li>
                 ))}
               </ul>
               <div className="mt-8">
-                <Button href="/workshops" trackId="home-workshops" className="w-full sm:w-auto">
-                  להכיר את הסדנאות
+                <Button href="/workshops#register" trackId="home-workshops" className="w-full sm:w-auto">
+                  להרשמה לסדנה
                 </Button>
               </div>
             </div>

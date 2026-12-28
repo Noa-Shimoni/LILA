@@ -46,8 +46,8 @@ export function Footer() {
       </div>
       <div className="border-t border-ink/5 px-5 py-5 text-center text-sm text-muted">
         <p>
-          © {new Date().getFullYear()} {brand.name}. החנות עדיין לא פתוחה לרכישה. הסדנאות ייפתחו
-          להרשמה כשיהיו מועדים.
+          © {new Date().getFullYear()} {brand.name}. החנות עדיין לא פתוחה לרכישה. ההרשמה לסדנת האם
+          והבת פתוחה.
         </p>
         <p className="mt-2">
           <ConsentSettingsButton />
